@@ -1,0 +1,48 @@
+🤖 PROJE: Lojistik Regresyon Tabanlı Akıllı Asistan ve Niyet Sınıflandırma Sistemi
+
+
+UYGULAMA LİNKİ (GitHub / Streamlit): 
+
+
+PROJE ÖZETİ: 📖 Bu çalışma, kullanıcı girdilerini anlamlandırmak ve uygun yanıtları üretmek amacıyla geliştirilmiş, Doğal Dil İşleme (NLP) tabanlı bir Akıllı Asistan (Chatbot) sistemidir. Proje, sadece anahtar kelime eşleşmesine değil, metnin istatistiksel ağırlığına odaklanarak kullanıcının niyetini (Intent) saniyeler içinde analiz eder ve kişiselleştirilmiş bir diyalog deneyimi sunar.
+
+KULLANILAN YÖNTEMLER:
+
+    Doğal Dil İşleme (NLP): 🧩 Kullanıcıdan gelen ham metin verileri, makinelerin anlayabileceği sayısal vektörlere (TF-IDF Vectorization) dönüştürülmüş; kelimelerin metin içindeki matematiksel önem dereceleri belirlenmiştir.
+
+    Lojistik Regresyon (Logistic Regression): 🤖 Çok sınıflı (Multi-class) metin sınıflandırmada yüksek performans gösteren bu algoritma kullanılarak, her girdinin hangi niyet kategorisine (Selamlama, Kariyer, Motivasyon vb.) ait olduğu matematiksel bir düzleme oturtulmuştur.
+
+    Olasılıksal Tahmin (Probabilistic Inference): 📏 Model, her girdi için kategorilerin olasılık skorlarını hesaplar ve en yüksek skora sahip olan "Niyet" grubunu seçerek dinamik yanıtlar üretir.
+
+VERİ ÖN İŞLEME:
+
+    Vektörleştirme (TF-IDF): 🖇️ Kelimelerin sadece frekansına değil, tüm eğitim setindeki ayırt ediciliğine bakılarak (Term Frequency-Inverse Document Frequency) ağırlıklandırma yapılmıştır. Bu sayede "Selam" ve "Veri Bilimi" gibi anahtar kelimeler model için anlamlı hale getirilmiştir.
+
+    Niyet Etiketleme (Intent Tagging): 🧹 Kullanıcı senaryoları (Patterns) ve bot yanıtları (Responses), modelin öğrenme sürecini maksimize edecek şekilde kategorize edilmiştir.
+
+    Model Persistence (Joblib): 💾 Eğitilen Lojistik Regresyon modeli ve vektörleştirici, canlı sistemlerde tekrar eğitilmeye gerek duymadan çalışabilmesi için paketlenmiştir.
+
+ÖNEMLİ SONUÇLAR:
+
+    🏆 Yüksek Sınıflandırma Başarısı: Model, özellikle "Kariyer" ve "Eğitim" odaklı sorguları ayırt etmede yüksek kesinlik sergilemiştir.
+
+    'Kişiselleştirilmiş Diyalog' Etkisi: 📉 Analizler sonucunda modelin; resmi bilgileri "Kariyer" kategorisinde, samimi ve duygusal girdileri ise "Motivasyon/Durum" kategorisinde doğru şekilde gruplandırdığı kanıtlanmıştır.
+
+ARAYÜZ:
+
+    İnteraktif Dashboard: 🎨 Streamlit kütüphanesi ile hazırlanan modern arayüz sayesinde kullanıcılar, gerçek zamanlı bir mesajlaşma deneyimi yaşayabilmektedir.
+
+    Dinamik Veri Entegrasyonu: 📊 datetime kütüphanesi entegrasyonu sayesinde asistan, kullanıcıya o anki sistem saatini ve giriş bilgilerini dinamik olarak sunabilmektedir.
+
+CANLI DAĞITIM:
+
+    Model Paketleme: 📦 Python scripti üzerinden çalışan sistem, her çalıştığında modeli anlık olarak eğitip (Fast Training) arayüze bağlayacak şekilde optimize edilmiştir.
+
+    Session State Yönetimi: 🔄 Kullanıcı ile bot arasındaki konuşma geçmişi, Streamlit'in oturum yönetimi sayesinde tarayıcı açık kaldığı sürece saklanabilmektedir.
+     Arayüz: Streamlit kütüphanesi ile hazırlanan etkileşimli arayüz sayesinde, bir konum ve saat girildiğinde sistem anında risk kategorisini tahmin etmektedir.
+    Canlı Dağıtım: Eğitilen model ve scaler joblib ile paketlenmiş, Hugging Face Spaces üzerinde yayına hazır hale getirilmiştir.
+
+
+Hazırlayan: Zeynep Tekin
+
+Tarih: 27.03.2026
